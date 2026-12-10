@@ -14,10 +14,29 @@ class Main {
 	static inline final trackFolder = "tracks/";
 
 	static function main() {
+		if (!canDraw3D()) return sayItCantDraw3D();
 		givePagePlayerColour();
 		Browser.document.fonts.ready.then(_ -> textOf("index.json"))
 			.then(list -> Promise.all([for (file in (Json.parse(list) : Array<String>)) textOf(file)]))
 			.then(files -> new Game([for (file in files) Track.fromJson(file)], pageParts()));
+	}
+
+	/**
+	 * Whether this browser can draw in 3D (WebGL). Some can't, or have it
+	 * turned off (after the graphics card's driver crashed, say): without it
+	 * the game stopped before drawing anything, on a blank page (Tom, 10 Dec).
+	 */
+	static function canDraw3D():Bool {
+		var canvas = Browser.document.createCanvasElement();
+		return canvas.getContext("webgl2") != null || canvas.getContext("webgl") != null;
+	}
+
+	/** Instead of the game: what went wrong, and what to try. */
+	static function sayItCantDraw3D() {
+		var note = Browser.document.createDivElement();
+		note.className = "no-3d";
+		note.innerHTML = '<h1>${hud.Words.no3DTitle}</h1><p>${hud.Words.no3DHelp}</p>';
+		Browser.document.body.appendChild(note);
 	}
 
 	/** The text of a file in the tracks folder. */

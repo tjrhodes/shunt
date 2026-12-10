@@ -106,6 +106,8 @@ class Words {
 	public static inline final raceAlone = "Race on your own instead";
 	public static inline final onlineHelp = "Quick match puts you in with anyone looking for a race. Race friends gives you a link to send them. Everyone on this computer comes too.";
 	public static inline final connecting = "Getting you a seat…";
+	public static inline final no3DTitle = "Your browser can't draw 3D right now";
+	public static inline final no3DHelp = "shunt needs WebGL, and this browser has it switched off or can't start it. Try restarting the browser, switching on hardware acceleration in its settings, or another browser.";
 	public static inline final cantConnect = "Couldn't reach the race. It may have finished, or the server is down. Try again in a moment.";
 	public static inline final reconnecting = "Connection lost: getting back in…";
 	public static inline final lostTheRace = "Lost the connection to the race, and couldn't get back in. Try joining again.";

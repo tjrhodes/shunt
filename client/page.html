@@ -36,6 +36,11 @@
   * { -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
   body { background: var(--night); color: var(--ink); font-family: var(--body); overflow: hidden; }
+  /* Instead of the game when the browser can't draw 3D (Main.sayItCantDraw3D). */
+  .no-3d { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; gap: 12px; padding: 24px; max-width: 34em; margin: auto; text-align: center; }
+  .no-3d h1 { margin: 0; font-size: 1.6rem; }
+  .no-3d p { margin: 0; line-height: 1.5; opacity: 0.85; }
+  body:has(.no-3d) #pause-button { display: none; }
   #stage { position: fixed; inset: 0; touch-action: none; }
   #stage canvas { display: block; }
 

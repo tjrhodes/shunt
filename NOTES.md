@@ -592,3 +592,12 @@ closed is unknown.
   each batch (all the server keeps). The suspect first was the server's
   4 KB limit on a message (a second of inputs, sent after a slow moment),
   but a probe sending 180 ticks at once stayed connected: not the cause.
+
+## 10 Dec 2026: a blank page when the browser can't draw 3D
+
+Tom found shunt.tomrhodes.it showing nothing. The server was fine (every
+file loaded); the browser couldn't make a WebGL context ("Error creating
+WebGL context"), so three.js threw before anything was drawn. The Claude
+app's browser on his Linux machine had no WebGL at all, for any page. Now
+`Main` checks first, and if the browser can't draw 3D the page says so and
+what to try (restart, hardware acceleration, another browser).
